@@ -357,6 +357,7 @@ body::after {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
@@ -473,9 +474,14 @@ body::after {
   letter-spacing: 0.06em;
   color: var(--cream);
 }
-.hdr__cta {
+/* .hdr__nav a の余白と文字色に負けないよう、段を一つ上げて指定する */
+.hdr .hdr__nav a.hdr__cta {
   padding: 0.85em 1.7em;
   font-size: 0.8rem;
+  color: #fff;
+}
+.hdr .hdr__nav a.hdr__cta::after {
+  display: none;
 }
 
 /* 下にスクロールした状態 */
@@ -2150,9 +2156,13 @@ body.nav-open .drawer__foot {
   border: 1px solid rgba(232, 198, 122, 0.28);
 }
 
-/* 幅いっぱいの一枚 */
-.band {
-  margin: 0;
+/* 幅いっぱいの一枚（.band は「流れる帯」でも使っているので、余白と地色を打ち消す） */
+figure.band {
+  padding: 0;
+  border: 0;
+  background: none;
+  margin-inline: 0;
+  margin-bottom: 0;
   overflow: hidden;
   aspect-ratio: 21 / 8;
 }

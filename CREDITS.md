@@ -29,7 +29,6 @@
 | ファイル | 使用箇所 | Unsplash の写真ID |
 |---|---|---|
 | assets/img/desk.jpg | 経営理念 | photo-1763098844932-7240ee8ff180 |
-| assets/img/machi4.jpg | 業務案内の冒頭 | photo-1777498270778-146f56a00ee0 |
 
 元画像は `https://images.unsplash.com/<写真ID>` で取得できます。
 掲載にあたり、彩度を落とし、黒を少し浮かせ、わずかに暖色へ寄せています。
