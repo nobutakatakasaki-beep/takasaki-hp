@@ -152,10 +152,25 @@ GitHubの画面で開いて鉛筆マークから編集すれば、自由に足�
 写真を差し替えるときは `assets/img/` フォルダを開き、
 **Add file → Upload files** で同じファイル名の画像を上げ直してください。
 
+### よく直すところの探し方
+| 直したいもの | ファイルと探す言葉 |
+|---|---|
+| 最初の大きなコピー | `index.html` の `<h1>` |
+| レシートの質問と返し | `index.html` の `<details name="keihi"` の行。1行が1項目です |
+| 12か月の日付印の下の言葉 | `index.html` と `service.html` の `class="stamps"`。`<em>` の中 |
+| ものさしの期限 | `index.html` と `service.html` の `class="ruler__due"`。`--at:3` が目盛りの位置（3か月） |
+| お知らせ | `news.html` と、`index.html` の `class="news"` |
+| 色 | `assets/css/style.css` のいちばん上。`--green` が緑、`--red` が朱 |
+
+机の上の小物の絵は `assets/img/obj-◯◯.svg` です（帳簿・印鑑・家・封筒・電卓・のし袋・履歴書・電話メモ）。
+
+> **`career-up.html` は書き換えないでください。** 助成金の申請で公表しているページです。
+> URL・公表日・内容を変えず、少なくとも令和8年12月31日まで掲載を続けます。
+
 ### 書き換えておくとよいところ
 - `contact.html` … 電話受付時間（「▼受付時間」というコメントの行）
 - `news.html` … お知らせの追加
-- `recruit.html` … 募集を再開するとき（「現在、募集を停止しております」の行を削除）
+- `recruit.html` … 募集を再開するとき（「現在、募集していません。」の見出しと、その下の一文を書き換え）
 - `sitemap.xml` / `robots.txt` / `index.html` の `canonical` … 公開URLに書き換え
 
 ---
@@ -182,7 +197,7 @@ takasaki-hp/
 ├ assets/
 │  ├ css/style.css
 │  ├ js/main.js, contact.js
-│  └ img/               ロゴ・写真・アイコン
+│  └ img/               ロゴ・写真・小物の絵・アイコン
 └ functions/            ★Cloudflareが自動で動かす処理
    ├ _lib/score.js      ★営業判定エンジン
    └ api/

@@ -5,28 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ページが見つかりません｜髙﨑会計事務所</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/assets/img/favicon.ico?v=6ceff27e" sizes="any">
+<meta name="theme-color" content="#1d4638">
+<link rel="icon" href="/assets/img/favicon.ico?v=d4c8f6fe" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=740fab2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
-<style>
-  .nf{min-height:100svh;display:grid;place-items:center;background:var(--ink);color:var(--cream);text-align:center;position:relative;overflow:hidden}
-  .nf__crest{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(78vw,520px);opacity:.08}
-  .nf__no{font-family:var(--latin);font-size:clamp(5rem,18vw,11rem);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(232,198,122,.5)}
-  .nf h1{font-family:var(--mincho);font-weight:700;font-size:clamp(1.3rem,3.6vw,2rem);letter-spacing:.08em;margin:1.4rem 0 1rem}
-  .nf p{color:rgba(244,239,230,.76);line-height:2.2}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Kaisei+Tokumin:wght@800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=183bc5d1">
 </head>
 <body>
-<section class="nf">
-  <img class="nf__crest" src="/assets/img/logo-cream.png?v=29277149" alt="" aria-hidden="true">
-  <div class="wrap" style="position:relative;max-width:36rem">
-    <p class="nf__no">404</p>
-    <h1>ページが見つかりませんでした。</h1>
-    <p>お探しのページは移動または削除された可能性があります。<br>お手数ですが、トップページからお探しください。</p>
-    <p class="mt-m"><a class="btn btn--light" href="/index.html">トップページへ戻る<i class="btn__arrow"></i></a></p>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="top__name" href="/index.html"><img src="/assets/img/crest-white.png?v=b364fb1f" alt="" width="383" height="420">髙﨑会計事務所</a>
+    <button class="top__open" type="button" aria-expanded="false" aria-controls="menu"><i></i><span>メニュー</span></button>
+    <nav class="top__nav" id="menu" aria-label="メニュー">
+      <a href="/service.html">業務案内</a>
+      <a href="/office.html">事務所紹介</a>
+      <a href="/philosophy.html">経営理念</a>
+      <a href="/news.html">お知らせ</a>
+      <a href="/access.html">交通案内</a>
+      <a class="top__tel" href="tel:0332562535">03-3256-2535</a>
+      <a class="btn btn--white" href="/contact.html">相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="solo">
+  <div>
+    <div class="rc">
+      <div class="rc__move">
+        <div class="rc__shadow"></div>
+        <div class="rc__paper">
+          <p class="rc__date" data-today></p>
+          <h2>該当する明細が<br>ありません</h2>
+          <p class="rc__sum">お探しのページ<b>404</b></p>
+        </div>
+      </div>
+    </div>
+    <h1>ページが<wbr>見つかりませんでした。</h1>
+    <p>移動したか、削除された可能性があります。</p>
+    <a class="btn btn--white" href="/index.html">トップへ戻る</a>
   </div>
 </section>
+
+</main>
+
+<footer class="foot">
+  <div class="w">
+    <div class="foot__in">
+      <div class="foot__id">
+        <img src="/assets/img/crest-white.png?v=b364fb1f" alt="" width="383" height="420">
+        <p>
+          <b>髙﨑会計事務所</b><br>
+          〒101-0045<br>
+          東京都千代田区神田鍛冶町3-3-9<br>
+          喜助新千代田ビル 24<br>
+          TEL <a href="tel:0332562535">03-3256-2535</a><br>
+          FAX 03-3256-2536
+        </p>
+      </div>
+      <ul class="foot__nav">
+        <li><a href="/index.html">トップ</a></li>
+        <li><a href="/service.html">業務案内</a></li>
+        <li><a href="/office.html">事務所紹介</a></li>
+        <li><a href="/philosophy.html">経営理念</a></li>
+        <li><a href="/news.html">お知らせ</a></li>
+        <li><a href="/access.html">交通案内</a></li>
+        <li><a href="/recruit.html">職員募集</a></li>
+        <li><a href="/contact.html">お問合せ</a></li>
+      </ul>
+      <ul>
+        <li>東京税理士会 神田支部</li>
+        <li>TKC東京中央会 千代田支部</li>
+        <li>東京都行政書士会</li>
+        <li>経営革新等支援機関</li>
+      </ul>
+    </div>
+    <div class="foot__end">
+      <span>&copy; <span data-year>2026</span> 髙﨑会計事務所</span>
+      <nav aria-label="掲示"><a href="/career-up.html">正社員転換制度の情報公表</a><a href="/privacy.html">プライバシーポリシー</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js?v=8a8ec618"></script>
 </body>
 </html>

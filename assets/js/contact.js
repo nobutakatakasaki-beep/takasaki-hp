@@ -63,11 +63,11 @@
       bad = true;
     }
     if (!f.consent.checked) {
-      show("個人情報の取扱いについて、ご同意のうえ送信してください。");
+      show("プライバシーポリシーをご確認のうえ、同意の欄に印を入れてください。");
       return;
     }
     if (bad) {
-      show("未入力またはご確認いただきたい項目があります。赤枠の欄をご確認ください。");
+      show("入力が必要な欄が残っています。赤い枠の欄をご確認ください。");
       return;
     }
 
@@ -104,7 +104,7 @@
         } else {
           show(j.error || "送信に失敗しました。時間をおいてお試しください。");
           btn.disabled = false;
-          btn.innerHTML = '送信する<i class="btn__arrow"></i>';
+          btn.textContent = "送信する";
         }
       })
       .catch(function () {
@@ -112,7 +112,7 @@
           "送信に失敗しました。通信環境をご確認いただくか、お電話（03-3256-2535）でご連絡ください。"
         );
         btn.disabled = false;
-        btn.innerHTML = '送信する<i class="btn__arrow"></i>';
+        btn.textContent = "送信する";
       });
   });
 })();
