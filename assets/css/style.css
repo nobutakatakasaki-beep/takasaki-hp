@@ -1206,6 +1206,11 @@ h3 {
 .sheet .ruler {
   margin-top: 2rem;
 }
+@media (min-width: 861px) {
+  .sheet .ruler__due {
+    min-height: 12rem;
+  }
+}
 .flow {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
