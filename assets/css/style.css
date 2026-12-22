@@ -513,7 +513,8 @@ h3 {
 
 @media (max-width: 860px) {
   .hero__in {
-    display: block;
+    /* block だとレシートの下の余白が緑の外へ抜けてしまう */
+    display: flow-root;
   }
   .hero__copy {
     padding-block: 2.6rem 2.4rem;
