@@ -70,7 +70,7 @@
 1. 同じ **設定** の **変数とシークレット（Variables and Secrets）**。
 2. **追加** → 種類は **シークレット（Secret）** を選択。
 3. 変数名 **`ADMIN_PASSWORD`**、値には**ご自分で決めた合言葉**を入力して保存。
-   > 長めの文字列にしてください（例：`kanda-1973-takasaki-x7q2`）。
+   > 長めの文字列にしてください。このファイルは誰でも読めるため、例は載せていません。
    > この合言葉を知っている人だけが管理画面を開けます。
 
 ### 3-5. 反映させる
@@ -194,6 +194,8 @@ takasaki-hp/
 ├ schema.sql            ★D1にコピペする表の定義
 ├ _headers              セキュリティ設定
 ├ robots.txt / sitemap.xml
+├ 344f31f4b9499c64390f21c25d041022.txt
+│                       Bing にページの更新を知らせるときの確認用。消さないでください
 ├ assets/
 │  ├ css/style.css
 │  ├ js/main.js, contact.js
