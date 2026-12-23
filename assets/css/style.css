@@ -1082,11 +1082,12 @@ h3 {
   }
 }
 .walk__screen {
+  --frame: 2.2;
   position: relative;
-  aspect-ratio: 2.2;
-  container-type: size;
+  aspect-ratio: var(--frame);
   border-radius: var(--round);
   overflow: hidden;
+  isolation: isolate;
   background: var(--green-d);
 }
 .cut {
@@ -1104,26 +1105,22 @@ h3 {
 .cut.is-past figcaption {
   opacity: 0;
 }
-.cut__in {
+/* 外の箱は枠の大きさ、内の箱は写真の大きさを基準に動く。
+   2つを重ねると「余っているぶんの x 倍」だけずれる */
+.cut__pos {
   --a: var(--x0);
   --b: var(--x1);
-  --w: max(100cqw, 100cqh * var(--r));
-  --from: translate(
-      calc((100cqw - var(--w) * var(--s0)) * var(--a)),
-      calc((100cqh - var(--w) * var(--s0) / var(--r)) * var(--y0))
-    )
-    scale(var(--s0));
-  --to: translate(
-      calc((100cqw - var(--w) * var(--s1)) * var(--b)),
-      calc((100cqh - var(--w) * var(--s1) / var(--r)) * var(--y1))
-    )
-    scale(var(--s1));
+  position: absolute;
+  inset: 0;
+  transform: translate(calc(var(--a) * 100%), calc(var(--y0) * 100%));
+}
+.cut__in {
   position: absolute;
   left: 0;
   top: 0;
-  width: var(--w);
+  width: max(100%, 100% * var(--r) / var(--frame));
   aspect-ratio: var(--r);
-  transform: var(--from);
+  transform: translate(calc(var(--a) * var(--s0) * -100%), calc(var(--y0) * var(--s0) * -100%)) scale(var(--s0));
   transform-origin: 0 0;
 }
 .cut__in img {
@@ -1191,16 +1188,15 @@ h3 {
 .walk__bars .is-on i {
   background: #aebfb6;
 }
-.walk__bars i::after {
-  content: "";
+.walk__bars b {
   display: block;
   height: 100%;
   background: var(--green);
   transform: scaleX(0);
   transform-origin: 0 0;
 }
-.walk__bars .is-done i::after,
-.walk__bars .is-on i::after {
+.walk__bars .is-done b,
+.walk__bars .is-on b {
   transform: none;
 }
 .walk__stop {
@@ -1233,16 +1229,20 @@ h3 {
 /* スマホは画面の幅いっぱい。横の位置は --m0 と --m1 */
 @media (max-width: 860px) {
   .walk__screen {
+    --frame: 1.3333;
     margin-inline: calc(-1 * var(--pad));
-    aspect-ratio: 4 / 3;
     border-radius: 0;
   }
-  .cut__in {
+  .cut__pos {
     --a: var(--m0);
     --b: var(--m1);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .is-live .is-on .cut__pos,
+  .is-live .is-past .cut__pos {
+    animation: walk-pos calc(var(--t) + 1.3s) linear both var(--play);
+  }
   .is-live .is-on .cut__in,
   .is-live .is-past .cut__in {
     animation: walk calc(var(--t) + 1.3s) linear both var(--play);
@@ -1261,16 +1261,18 @@ h3 {
   .is-moving .cut.is-past figcaption {
     animation: walk-out 0.3s ease-out both;
   }
-  .is-live .walk__bars .is-on i::after {
+  .is-live .walk__bars .is-on b {
     animation: walk-bar var(--t) linear both var(--play);
   }
 }
-@keyframes walk {
-  from {
-    transform: var(--from);
-  }
+@keyframes walk-pos {
   to {
-    transform: var(--to);
+    transform: translate(calc(var(--b) * 100%), calc(var(--y1) * 100%));
+  }
+}
+@keyframes walk {
+  to {
+    transform: translate(calc(var(--b) * var(--s1) * -100%), calc(var(--y1) * var(--s1) * -100%)) scale(var(--s1));
   }
 }
 @keyframes walk-in {
@@ -2261,10 +2263,11 @@ h3 {
     display: none;
   }
   .walk__screen {
+    --frame: 2.2;
     width: 130mm;
     margin-inline: 0;
-    aspect-ratio: 2.2;
   }
+  .cut__pos,
   .cut__in {
     animation: none !important;
   }
