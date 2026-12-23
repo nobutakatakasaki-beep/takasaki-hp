@@ -63,6 +63,72 @@
     io.observe(row);
   }
 
+  /* ---- 写真で歩く：見えているあいだだけ、1枚ずつ進む ---- */
+  var walk = document.querySelector("[data-walk]");
+  if (walk) {
+    var cuts = Array.from(walk.querySelectorAll(".cut"));
+    var bars = Array.from(walk.querySelectorAll(".walk__bars li"));
+    var stop = walk.querySelector(".walk__stop");
+    var at = 0;
+    var turn = 0;
+    // 写真は、次の1枚だけを先に読む
+    var ready = function (i) {
+      var im = cuts[i].querySelector("img");
+      if (im.dataset.src) {
+        im.src = im.dataset.src;
+        im.removeAttribute("data-src");
+      }
+      return im.decode().catch(function () {});
+    };
+    var go = function (i) {
+      var me = ++turn;
+      ready(i).then(function () {
+        if (me !== turn || i === at) return;
+        // すぐ前の1枚に戻るときも、動きは最初から
+        cuts[i].classList.remove("is-past");
+        void cuts[i].offsetWidth;
+        cuts.forEach(function (c, k) {
+          c.classList.toggle("is-past", k === at);
+          c.classList.toggle("is-on", k === i);
+        });
+        bars.forEach(function (b, k) {
+          b.classList.toggle("is-on", k === i);
+          b.classList.toggle("is-done", k < i);
+          b.firstElementChild.setAttribute("aria-current", k === i);
+        });
+        walk.classList.add("is-moving");
+        at = i;
+        ready((i + 1) % cuts.length);
+      });
+    };
+    bars.forEach(function (b, i) {
+      b.addEventListener("animationend", function () {
+        go((i + 1) % cuts.length);
+      });
+      b.querySelector("button").addEventListener("click", function () {
+        go(i);
+      });
+    });
+    stop.addEventListener("click", function () {
+      var on = walk.classList.toggle("is-stop");
+      stop.setAttribute("aria-label", on ? "写真を動かす" : "写真の動きを止める");
+    });
+    walk.querySelector(".walk__foot").hidden = false;
+    if (!calm && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (es) {
+          var see = es[es.length - 1].isIntersecting;
+          walk.classList.toggle("is-away", !see);
+          if (see && !walk.classList.contains("is-live")) {
+            walk.classList.add("is-live");
+            ready(1);
+          }
+        },
+        { threshold: 0.3 }
+      ).observe(walk);
+    }
+  }
+
   /* ---- 今年 ---- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

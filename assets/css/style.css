@@ -1062,22 +1062,254 @@ h3 {
   }
 }
 
-/* ---------- 神田と、事務所の写真 ---------- */
-.band {
+/* ---------- 写真で歩く ----------
+   1枚ずつ、寄ったり引いたりしながら切り替わる。
+   --r は写真の縦横比。--s は拡大、--x と --y は「余っているぶんのどこを見せるか」（0〜1）。
+   どの画面幅でも、写真の端が見えることはない。 */
+.walk {
+  --play: running;
   margin-bottom: clamp(1.8rem, 3.6vw, 3rem);
+}
+/* 止めるボタンを押したときと、画面の外にあるあいだ */
+.walk.is-stop,
+.walk.is-away {
+  --play: paused;
 }
 /* 見出しは一行のまま、文を右へ */
 @media (min-width: 861px) {
-  .band + .month__head {
+  .walk + .month__head {
     grid-template-columns: auto minmax(0, 1fr);
   }
 }
-.band img,
+.walk__screen {
+  position: relative;
+  aspect-ratio: 2.2;
+  container-type: size;
+  border-radius: var(--round);
+  overflow: hidden;
+  background: var(--green-d);
+}
+.cut {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.cut.is-on,
+.cut.is-past {
+  visibility: visible;
+}
+.cut.is-on {
+  z-index: 1;
+}
+.cut.is-past figcaption {
+  opacity: 0;
+}
+.cut__in {
+  --a: var(--x0);
+  --b: var(--x1);
+  --w: max(100cqw, 100cqh * var(--r));
+  --from: translate(
+      calc((100cqw - var(--w) * var(--s0)) * var(--a)),
+      calc((100cqh - var(--w) * var(--s0) / var(--r)) * var(--y0))
+    )
+    scale(var(--s0));
+  --to: translate(
+      calc((100cqw - var(--w) * var(--s1)) * var(--b)),
+      calc((100cqh - var(--w) * var(--s1) / var(--r)) * var(--y1))
+    )
+    scale(var(--s1));
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  aspect-ratio: var(--r);
+  transform: var(--from);
+  transform-origin: 0 0;
+}
+.cut__in img {
+  width: 100%;
+  height: 100%;
+}
+.cut figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.3rem 1rem;
+  background: rgba(21, 53, 41, 0.85);
+  color: #fff;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+/* 鉄橋の上の電車。1両分の写真を、くり返して流す */
+.rail {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(13.62% 2.49%, 94.02% 10.34%, 93.80% 24.55%, 89.74% 24.64%, 84.58% 24.54%, 79.78% 24.32%, 67.60% 23.30%, 60.96% 22.82%, 53.36% 21.99%, 53.14% 21.31%, 50.18% 21.02%, 49.89% 21.65%, 40.66% 20.67%, 35.87% 20.04%, 28.49% 19.15%, 21.11% 18.18%, 13.73% 17.05%, 13.62% 17.04%);
+}
+.rail i {
+  position: absolute;
+  left: 13.727%;
+  top: 2.501%;
+  width: 125.461%;
+  height: 15.868%;
+  background: url("../img/kanda-car.webp") 0 0 / 35.7647% 100% repeat-x;
+  transform: skewY(2.497deg);
+  transform-origin: 0 0;
+}
+.walk__foot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.walk__foot[hidden] {
+  display: none;
+}
+.walk__bars {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+}
+.walk__bars li {
+  flex: 1;
+}
+.walk__bars button {
+  display: block;
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.walk__bars i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.walk__bars .is-on i {
+  background: #aebfb6;
+}
+.walk__bars i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+.walk__bars .is-done i::after,
+.walk__bars .is-on i::after {
+  transform: none;
+}
+.walk__stop {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green);
+  cursor: pointer;
+}
+.walk__stop::before {
+  content: "";
+  width: 11px;
+  height: 12px;
+  border-inline: 4px solid;
+}
+.is-stop .walk__stop::before {
+  width: 12px;
+  height: 14px;
+  margin-left: 3px;
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+/* スマホは画面の幅いっぱい。横の位置は --m0 と --m1 */
+@media (max-width: 860px) {
+  .walk__screen {
+    margin-inline: calc(-1 * var(--pad));
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+  }
+  .cut__in {
+    --a: var(--m0);
+    --b: var(--m1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-live .is-on .cut__in,
+  .is-live .is-past .cut__in {
+    animation: walk calc(var(--t) + 1.3s) linear both var(--play);
+  }
+  .is-live .is-on .rail i,
+  .is-live .is-past .rail i {
+    animation: rail 2.6s linear infinite var(--play);
+  }
+  .is-moving .cut.is-on {
+    animation: walk-in 1.2s ease-out both;
+  }
+  /* 前の説明を先に消して、文字が重ならないようにする */
+  .is-moving .cut.is-on figcaption {
+    animation: walk-in 0.5s ease-out 0.35s both;
+  }
+  .is-moving .cut.is-past figcaption {
+    animation: walk-out 0.3s ease-out both;
+  }
+  .is-live .walk__bars .is-on i::after {
+    animation: walk-bar var(--t) linear both var(--play);
+  }
+}
+@keyframes walk {
+  from {
+    transform: var(--from);
+  }
+  to {
+    transform: var(--to);
+  }
+}
+@keyframes walk-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes walk-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes walk-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes rail {
+  from {
+    transform: skewY(2.497deg) translateX(-35.7647%);
+  }
+  to {
+    transform: skewY(2.497deg) translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walk__stop {
+    display: none;
+  }
+}
+
+/* ---------- 神田と、事務所の写真 ---------- */
 .town img {
   width: 100%;
   border-radius: var(--round);
 }
-.band figcaption,
 .town figcaption {
   margin-top: 0.55rem;
   color: var(--sub);
@@ -1118,18 +1350,6 @@ h3 {
   text-align: center;
 }
 @media (max-width: 860px) {
-  .band {
-    margin-inline: calc(-1 * var(--pad));
-  }
-  .band img {
-    aspect-ratio: 4 / 3;
-    border-radius: 0;
-    object-fit: cover;
-    object-position: 60% 50%;
-  }
-  .band figcaption {
-    padding-inline: var(--pad);
-  }
   .town {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3333fr);
   }
@@ -2037,9 +2257,16 @@ h3 {
     height: auto;
     margin-top: 1rem;
   }
-  .band img {
-    aspect-ratio: auto;
+  .walk__foot {
+    display: none;
+  }
+  .walk__screen {
     width: 130mm;
+    margin-inline: 0;
+    aspect-ratio: 2.2;
+  }
+  .cut__in {
+    animation: none !important;
   }
   .town {
     grid-template-columns: 1.5fr 0.8fr 1.3333fr;
