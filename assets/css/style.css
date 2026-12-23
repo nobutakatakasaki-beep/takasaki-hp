@@ -1062,6 +1062,85 @@ h3 {
   }
 }
 
+/* ---------- 神田と、事務所の写真 ---------- */
+.band {
+  margin-bottom: clamp(1.8rem, 3.6vw, 3rem);
+}
+/* 見出しは一行のまま、文を右へ */
+@media (min-width: 861px) {
+  .band + .month__head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+.band img,
+.town img {
+  width: 100%;
+  border-radius: var(--round);
+}
+.band figcaption,
+.town figcaption {
+  margin-top: 0.55rem;
+  color: var(--sub);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+/* 高さをそろえて、幅だけ変える。列の比は、写真の縦横比 */
+.town {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 1.3333fr);
+  gap: 1.6rem clamp(0.8rem, 1.6vw, 1.3rem);
+  margin-top: clamp(1.8rem, 3.4vw, 2.8rem);
+}
+.town--go {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 0.75fr);
+  counter-reset: go;
+}
+.town--go p {
+  position: relative;
+  margin-top: 0.7rem;
+  padding-left: 2.1rem;
+  line-height: 1.75;
+}
+.town--go p::before {
+  counter-increment: go;
+  content: counter(go);
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.55rem;
+  text-align: center;
+}
+@media (max-width: 860px) {
+  .band {
+    margin-inline: calc(-1 * var(--pad));
+  }
+  .band img {
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+  .band figcaption {
+    padding-inline: var(--pad);
+  }
+  .town {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3333fr);
+  }
+  .town--go {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.75fr);
+  }
+  .town > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ---------- 下層ページの頭 ---------- */
 .ph {
   position: relative;
@@ -1435,15 +1514,6 @@ h3 {
 }
 
 /* ---------- 交通案内 ---------- */
-.shot img {
-  width: 100%;
-  border-radius: 6px;
-}
-.shot figcaption {
-  margin-top: 0.7rem;
-  color: var(--sub);
-  font-size: 0.9375rem;
-}
 .routes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1464,6 +1534,11 @@ h3 {
   height: clamp(20rem, 44vw, 31rem);
   border: 0;
   background: var(--tint);
+}
+/* 住所のとなりに縦に並べるとき */
+.routes--side {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.4rem;
 }
 @media (max-width: 860px) {
   .routes {
@@ -1957,11 +2032,35 @@ h3 {
   .hero__copy {
     padding: 0 0 1rem;
   }
-  .way .shot img,
   .way__pic img {
     width: 110mm;
     height: auto;
     margin-top: 1rem;
+  }
+  .band img {
+    aspect-ratio: auto;
+    width: 130mm;
+  }
+  .town {
+    grid-template-columns: 1.5fr 0.8fr 1.3333fr;
+    margin-top: 0.8rem;
+    break-inside: avoid;
+  }
+  .town--go {
+    grid-template-columns: 0.8fr 1.2fr 0.75fr;
+  }
+  .town > :first-child {
+    grid-column: auto;
+  }
+  .town--go p::before {
+    background: none;
+    box-shadow: inset 0 0 0 1px #000;
+    color: #000;
+  }
+  .routes--side {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.6rem;
   }
   .ph h1 {
     padding: 0 0 0.6rem;
@@ -1982,7 +2081,7 @@ h3 {
   .prose h2 {
     margin-top: 1.5rem;
   }
-  .prose h2,
+  h2,
   .kitei,
   .tbl caption {
     break-after: avoid;

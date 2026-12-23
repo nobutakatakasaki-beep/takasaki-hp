@@ -162,7 +162,7 @@ GitHubの画面で開いて鉛筆マークから編集すれば、自由に足�
 | お知らせ | `news.html` と、`index.html` の `class="news"` |
 | 色 | `assets/css/style.css` のいちばん上。`--green` が緑、`--red` が朱 |
 
-仕事ごとの写真は `assets/img/p-◯◯.jpg` です。どの写真をどこで使っているかは `CREDITS.md` にまとめてあります。
+仕事ごとの写真は `assets/img/p-◯◯.jpg`、神田の町と事務所の写真は `kanda-◯◯.jpg` と `office-◯◯.jpg` です。どの写真をどこで使っているかは `CREDITS.md` にまとめてあります。
 差し替える前に、人の顔・看板・書類の文字が写っていないかを必ず確かめてください。
 
 > **`career-up.html` は書き換えないでください。** 助成金の申請で公表しているページです。
