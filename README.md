@@ -158,11 +158,12 @@ GitHubの画面で開いて鉛筆マークから編集すれば、自由に足�
 | 最初の大きなコピー | `index.html` の `<h1>` |
 | レシートの質問と返し | `index.html` の `<details name="keihi"` の行。1行が1項目です |
 | 12か月の日付印の下の言葉 | `index.html` と `service.html` の `class="stamps"`。`<em>` の中 |
-| ものさしの期限 | `index.html` と `service.html` の `class="ruler__due"`。`--at:3` が目盛りの位置（3か月） |
+| 相続・会社設立の期限 | `index.html` と `service.html` の `class="ruler__due"`。`--at:3` が目盛りの位置（3か月） |
 | お知らせ | `news.html` と、`index.html` の `class="news"` |
 | 色 | `assets/css/style.css` のいちばん上。`--green` が緑、`--red` が朱 |
 
-机の上の小物の絵は `assets/img/obj-◯◯.svg` です（帳簿・印鑑・家・封筒・電卓・のし袋・履歴書・電話メモ）。
+仕事ごとの写真は `assets/img/p-◯◯.jpg` です。どの写真をどこで使っているかは `CREDITS.md` にまとめてあります。
+差し替える前に、人の顔・看板・書類の文字が写っていないかを必ず確かめてください。
 
 > **`career-up.html` は書き換えないでください。** 助成金の申請で公表しているページです。
 > URL・公表日・内容を変えず、少なくとも令和8年12月31日まで掲載を続けます。
@@ -199,7 +200,7 @@ takasaki-hp/
 ├ assets/
 │  ├ css/style.css
 │  ├ js/main.js, contact.js
-│  └ img/               ロゴ・写真・小物の絵・アイコン
+│  └ img/               ロゴ・写真・アイコン
 └ functions/            ★Cloudflareが自動で動かす処理
    ├ _lib/score.js      ★営業判定エンジン
    └ api/

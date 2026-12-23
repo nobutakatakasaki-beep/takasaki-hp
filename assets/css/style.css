@@ -1,10 +1,8 @@
 /* ==========================================================================
    髙﨑会計事務所
 
-   机の上のデザイン。
    緑は、事務所の机に敷いてあるマットと、所長のネクタイの色。
-   その上に、レシート・判子・帳簿・ものさしが載っている、という見立てで
-   全ページを通している。光は左上から、影は右下へ平らに落とす。
+   絵は使わず、実写の写真と文字だけで組む。写真の出どころは CREDITS.md。
    ========================================================================== */
 
 :root {
@@ -17,8 +15,7 @@
   --tint: #f0f4ef;
   --red: #cf3a27;
   --red-d: #b32f1e;
-  --tan: #d3ac76;
-  --tan-d: #a97f45;
+  --round: 10px;
 
   --disp: "Kaisei Tokumin", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --text: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium",
@@ -309,27 +306,24 @@ h3 {
 .hero {
   position: relative;
   z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: var(--green);
   color: #fff;
 }
-.hero__in {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 356px);
-  gap: clamp(2rem, 5vw, 5.5rem);
-}
 .hero__copy {
-  position: relative;
-  z-index: 1;
-  padding-block: clamp(3.4rem, 13vh, 8.4rem) 13rem;
+  align-self: center;
+  /* 左の端を、下の段とそろえる */
+  padding: 3rem 1.2rem 3.8rem max(var(--pad), calc(100% - var(--max) / 2));
 }
 .hero h1 {
-  font-size: clamp(2.35rem, 6.15vw, 5.35rem);
-  line-height: 1.22;
+  font-size: clamp(2.35rem, 4.9vw, 4.2rem);
+  line-height: 1.28;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 .hero__sub {
-  margin-top: 1.7rem;
+  margin-top: 1.6rem;
   font-size: clamp(1.02rem, 1.5vw, 1.2rem);
   font-weight: 500;
 }
@@ -338,7 +332,7 @@ h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 1.3rem 2rem;
-  margin-top: 2.3rem;
+  margin-top: 2.2rem;
 }
 .hero__tel {
   text-decoration: none;
@@ -348,27 +342,20 @@ h3 {
   display: block;
   font: 500 0.875rem/1.6 var(--text);
 }
-
-/* マットに刷ってある、経費の勘定科目の表 */
-.mat {
-  position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr));
-  height: 12.35rem;
-  overflow: hidden;
-  border-top: 1px solid var(--green-l);
-  color: #6a9480;
-  font-size: 0.8125rem;
-  line-height: 1;
-  user-select: none;
+/* 打合せの机の写真。その上にレシートを置く */
+.hero__desk {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 clamp(1.5rem, 3.4vw, 5rem) 3.4rem 1.5rem;
 }
-.mat span {
-  height: 2.47rem;
-  padding: 0.85rem 0.9rem;
-  border-left: 1px solid var(--green-l);
-  border-bottom: 1px solid var(--green-l);
-  white-space: nowrap;
+.hero__pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 30%;
 }
 
 /* ---------- レシート ---------- */
@@ -512,23 +499,77 @@ h3 {
   pointer-events: none;
 }
 
+/* 最初の画面では、上の緑の帯の下から出てきて、写真の机に載る */
+.hero .rc {
+  flex: none;
+  width: clamp(300px, 26vw, 356px);
+  margin: 0;
+  clip-path: inset(0 -60px -80px -60px);
+}
+.hero .rc::before,
+.hero .rc::after {
+  display: none;
+}
+.hero .rc__move {
+  margin-top: -2px;
+}
+.hero .rc__paper {
+  padding-top: 1.5rem;
+}
+/* 写真の光に合わせた、やわらかい影 */
+.hero .rc__shadow {
+  inset: 0 10px 26px;
+  transform: none;
+  -webkit-mask: none;
+  mask: none;
+  background: none;
+  box-shadow:
+    0 12px 38px 8px rgba(33, 30, 22, 0.4),
+    0 2px 6px 4px rgba(33, 30, 22, 0.2);
+}
+
+@media (min-width: 861px) and (max-width: 1180px) {
+  .hero {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  }
+  .hero h1 {
+    font-size: 4.6vw;
+  }
+  .hero .rc {
+    width: 292px;
+  }
+  .hero .rc__foot {
+    padding-right: 6.9rem;
+    font-size: 0.9375rem;
+  }
+  .hero .rc__seal {
+    width: 94px;
+  }
+}
 @media (max-width: 860px) {
-  .hero__in {
-    /* block だとレシートの下の余白が緑の外へ抜けてしまう */
-    display: flow-root;
+  .hero {
+    display: block;
   }
   .hero__copy {
-    padding-block: 2.6rem 2.4rem;
+    padding: 2.6rem var(--pad) 2.4rem;
   }
   .hero h1 {
     font-size: clamp(2.05rem, 10.6vw, 4.2rem);
   }
-  .rc {
+  .hero__desk {
+    display: block;
+    padding: 52vw var(--pad) 3.2rem;
+  }
+  .hero__pic {
+    inset: 0 0 auto;
+    height: 78vw;
+    object-position: 50% 30%;
+  }
+  .hero .rc {
+    width: auto;
     max-width: 356px;
     margin-inline: auto;
-  }
-  .mat {
-    display: none;
+    clip-path: none;
   }
 }
 
@@ -626,8 +667,8 @@ h3 {
 }
 .works figure {
   overflow: hidden;
-  border-radius: 6px;
-  background: var(--green);
+  border-radius: var(--round);
+  background: var(--tint);
 }
 .works img {
   width: 100%;
@@ -665,7 +706,7 @@ h3 {
   }
 }
 
-/* ---------- 竹のものさし ---------- */
+/* ---------- 相続の写真と、期限の目盛り ---------- */
 .green {
   background: var(--green);
   color: #fff;
@@ -674,32 +715,26 @@ h3 {
   position: relative;
   margin-top: clamp(2.6rem, 5vw, 4rem);
 }
-/* 竹の部分は画面の端から端まで */
 .ruler__bar {
   position: absolute;
-  inset: 0 calc(50% - 50vw) auto;
-  height: 92px;
-  background:
-    repeating-linear-gradient(0.4deg, transparent 0 6px, rgba(125, 82, 28, 0.13) 6px 7px),
-    linear-gradient(#e2c08c, var(--tan) 70%, #c1965a);
-  box-shadow: 0 12px 0 var(--green-d);
+  inset: 0 0 auto;
+  height: 2px;
+  background: #fff;
 }
 .ruler__scale {
   position: relative;
-  height: 92px;
+  height: 74px;
   background:
-    linear-gradient(90deg, var(--ink) 2px, transparent 0) 0 0 / calc(100% / var(--n)) 34px
-      repeat-x,
-    linear-gradient(90deg, var(--ink) 1.5px, transparent 0) 0 0 /
-      calc(100% / var(--n) / var(--m, 4)) 17px repeat-x;
+    linear-gradient(90deg, #fff 2px, transparent 0) 0 0 / calc(100% / var(--n)) 20px repeat-x,
+    linear-gradient(90deg, #7fa08f 1px, transparent 0) 0 0 /
+      calc(100% / var(--n) / var(--m, 4)) 11px repeat-x;
   border-right: 2px solid;
-  border-image: linear-gradient(var(--ink) 34px, transparent 0) 1;
-  color: var(--ink);
+  border-image: linear-gradient(#fff 20px, transparent 0) 1;
 }
 .ruler__scale span {
   position: absolute;
   left: calc(var(--at) * 100% / var(--n));
-  top: 40px;
+  top: 28px;
   transform: translateX(-50%);
   font: 800 1.3rem/1 var(--disp);
 }
@@ -750,41 +785,51 @@ h3 {
   font-size: 0.9375rem;
   line-height: 1.75;
 }
+.heir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.heir .lead {
+  margin-top: 1.6rem;
+}
+.heir img {
+  width: 100%;
+  border-radius: var(--round);
+}
 .green .note,
 .sheet .note {
   color: #cfe0d6;
 }
 @media (max-width: 860px) {
-  /* 狭い画面では、ものさしを縦に置く */
+  .heir {
+    grid-template-columns: 1fr;
+  }
+  /* 狭い画面では、目盛りを縦に置く */
   .ruler {
     display: grid;
-    grid-template-columns: 84px minmax(0, 1fr);
-    height: calc(var(--n) * var(--u, 62px) + 5rem);
-    padding-block: 2.5rem;
-    margin-inline: calc(-1 * var(--pad));
-    padding-right: var(--pad);
+    grid-template-columns: 58px minmax(0, 1fr);
+    height: calc(var(--n) * var(--u, 62px) + 2.4rem);
+    padding-block: 1.2rem;
   }
   .ruler__bar {
-    inset: 0 auto 0 0;
-    width: 84px;
+    inset: 1.2rem auto 1.2rem 56px;
+    width: 2px;
     height: auto;
-    background:
-      repeating-linear-gradient(90.4deg, transparent 0 6px, rgba(125, 82, 28, 0.13) 6px 7px),
-      linear-gradient(90deg, #c1965a, var(--tan) 40%, #e2c08c);
-    box-shadow: 9px 11px 0 var(--green-d);
   }
   .ruler__scale {
     height: auto;
     background:
-      linear-gradient(var(--ink) 2px, transparent 0) 100% 0 / 32px calc(100% / var(--n)) repeat-y,
-      linear-gradient(var(--ink) 1.5px, transparent 0) 100% 0 / 16px
+      linear-gradient(#fff 2px, transparent 0) 100% 0 / 18px calc(100% / var(--n)) repeat-y,
+      linear-gradient(#7fa08f 1px, transparent 0) 100% 0 / 10px
         calc(100% / var(--n) / var(--m, 4)) repeat-y;
     border: 0;
     border-bottom: 2px solid;
-    border-image: linear-gradient(90deg, transparent 52px, var(--ink) 0) 1;
+    border-image: linear-gradient(90deg, transparent 40px, #fff 0) 1;
   }
   .ruler__scale span {
-    left: 26px;
+    left: 14px;
     top: calc(var(--at) * 100% / var(--n));
     transform: translateY(-50%);
     width: 1.6rem;
@@ -792,12 +837,12 @@ h3 {
     text-align: center;
   }
   .ruler__scale span.is-star::after {
-    left: 2rem;
+    left: 47px;
     margin-left: 0;
     top: 50%;
     transform: translateY(-50%);
-    width: 11px;
-    height: 11px;
+    width: 13px;
+    height: 13px;
   }
   .ruler__due {
     min-height: 0;
@@ -836,7 +881,7 @@ h3 {
 }
 .boss__pic img {
   width: 100%;
-  border-radius: 6px;
+  border-radius: var(--round);
 }
 .boss__name {
   display: flex;
@@ -1033,10 +1078,36 @@ h3 {
 .ph--long h1 {
   font-size: clamp(1.7rem, 4.9vw, 3.7rem);
 }
-.ph__obj {
-  align-self: end;
-  width: clamp(10rem, 27vw, 21.5rem);
-  margin-right: 1rem;
+/* 右側に敷く写真 */
+.ph--pic .ph__in {
+  grid-template-columns: minmax(0, 52%);
+}
+.ph__pic {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+}
+.ph__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ph__pic figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.2rem 0.9rem;
+  background: rgba(21, 53, 41, 0.85);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+/* 事務所の紋章 */
+.ph__crest {
+  position: absolute;
+  right: max(var(--pad), calc(50% - var(--max) / 2));
+  top: 50%;
+  width: clamp(9.5rem, 17.5vw, 13.6rem);
+  transform: translateY(-50%);
 }
 .crumb {
   position: absolute;
@@ -1046,77 +1117,6 @@ h3 {
   font-size: 0.875rem;
   line-height: 1.6;
   color: #cfe0d6;
-}
-/* 名刺 */
-.meishi {
-  align-self: center;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0.9rem;
-  width: clamp(13.5rem, 27vw, 20rem);
-  aspect-ratio: 91 / 55;
-  padding: 1rem 1.2rem;
-  margin: 2rem 1.6rem 2.4rem 0;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 11px 13px 0 var(--green-d);
-  transform: rotate(-5deg);
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-.meishi img {
-  width: clamp(3.4rem, 7vw, 5rem);
-}
-.meishi b {
-  display: block;
-  font: 800 clamp(1rem, 1.9vw, 1.35rem) / 1.5 var(--disp);
-}
-/* 切符 */
-.ticket {
-  align-self: center;
-  position: relative;
-  width: clamp(13rem, 26vw, 19rem);
-  aspect-ratio: 57.5 / 32;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0.85rem 1.2rem 0.9rem;
-  margin: 2.2rem 2rem 2.6rem 0;
-  background:
-    repeating-linear-gradient(45deg, rgba(207, 58, 39, 0.09) 0 2px, transparent 2px 7px),
-    #fbeadf;
-  color: var(--ink);
-  box-shadow: 11px 13px 0 var(--green-d);
-  transform: rotate(-4deg);
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.6;
-}
-.ticket b {
-  display: block;
-  font: 800 clamp(1.7rem, 3.65vw, 2.75rem) / 1.2 var(--disp);
-  white-space: nowrap;
-}
-.ticket i {
-  display: inline-block;
-  width: 0;
-  height: 0;
-  margin: 0 0.28em 0.08em;
-  border: 0.26em solid transparent;
-  border-left: 0.42em solid;
-  border-right: 0;
-}
-/* 改札のはさみ跡 */
-.ticket::after {
-  content: "";
-  position: absolute;
-  right: 2.2rem;
-  bottom: -1px;
-  width: 1.05rem;
-  height: 1rem;
-  background: var(--green);
-  border-radius: 0.55rem 0.55rem 0 0;
 }
 .ph .kaku {
   margin: 2.2rem 3.2rem 2.6rem 0;
@@ -1129,16 +1129,19 @@ h3 {
   .ph h1 {
     padding-block: 3rem 1.8rem;
   }
-  .ph__obj {
-    margin: 0 -0.8rem 0 0;
+  .ph__pic {
+    width: 43%;
+  }
+  .crumb {
+    z-index: 1;
+    font-size: 0.8125rem;
+  }
+  .ph__crest {
+    width: 6.6rem;
   }
   .ph .kaku {
     margin: 2.8rem 0.4rem 1.6rem 0;
     --s: 92px !important;
-  }
-  .meishi,
-  .ticket {
-    display: none;
   }
 }
 
@@ -1161,7 +1164,7 @@ h3 {
 }
 .job__in figure img {
   width: 100%;
-  border-radius: 6px;
+  border-radius: var(--round);
 }
 .job h2 {
   font-size: clamp(1.7rem, 3.3vw, 2.5rem);
@@ -1854,6 +1857,14 @@ h3 {
   .hero .rc__seal {
     animation: press 0.32s cubic-bezier(0.3, 0, 0.2, 1) 2.75s both;
   }
+  @media (max-width: 860px) {
+    .hero .rc__move {
+      animation: lay 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+    }
+    .hero .rc__seal {
+      animation-delay: 1.15s;
+    }
+  }
   .is-wait .stamp {
     opacity: 0.12;
   }
@@ -1864,6 +1875,12 @@ h3 {
 @keyframes feed {
   from {
     transform: translateY(-101%);
+  }
+}
+@keyframes lay {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
   }
 }
 @keyframes press {
@@ -1898,9 +1915,9 @@ h3 {
   .dock,
   .call,
   .crumb,
-  .ph__obj,
-  .meishi,
-  .ticket,
+  .ph__pic,
+  .ph__crest,
+  .hero__desk,
   .foot__nav,
   .foot__nav + ul,
   .foot__end nav {
@@ -1923,6 +1940,22 @@ h3 {
   }
   .ph__in {
     min-height: 0;
+  }
+  .ph--pic .ph__in,
+  .hero,
+  .way {
+    display: block;
+    background: none;
+    color: #000;
+  }
+  .hero__copy {
+    padding: 0 0 1rem;
+  }
+  .way .shot img,
+  .way__pic img {
+    width: 110mm;
+    height: auto;
+    margin-top: 1rem;
   }
   .ph h1 {
     padding: 0 0 0.6rem;
